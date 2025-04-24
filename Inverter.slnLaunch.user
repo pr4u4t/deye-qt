@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nowy Profil",
+    "Projects": [
+      {
+        "Path": "deye-data-collector\\Inverter.vcxproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "InverterDesktop\\InverterDesktop.vcxproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

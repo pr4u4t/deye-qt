@@ -60,9 +60,21 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <IncludePath>$(SolutionDir)deye-data-collector\lib\Base;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <IncludePath>$(SolutionDir)deye-data-collector\lib\Base;$(IncludePath)</IncludePath>
   </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Link>
+      <AdditionalDependencies>$(SolutionDir)$(Platform)\$(Configuration)\Base.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Link>
+      <AdditionalDependencies>$(SolutionDir)$(Platform)\$(Configuration)\Base.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
     <ClCompile>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -92,27 +104,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <QtMoc Include="src\deye.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <QtMoc Include="src\httpserver.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <QtMoc Include="src\inverter.h" />
-    <QtMoc Include="src\dummy.h" />
-    <ClInclude Include="src\main.h" />
-    <QtMoc Include="src\output.h" />
-    <ClInclude Include="src\settings.h" />
-    <ClInclude Include="src\utils.h" />
-    <QtMoc Include="src\mqttclient.h" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="src\deye.cpp" />
-    <ClCompile Include="src\dummy.cpp" />
-    <ClCompile Include="src\httpserver.cpp" />
     <ClCompile Include="src\main.cpp" />
-    <ClCompile Include="src\mqttclient.cpp" />
-    <ClCompile Include="src\utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\main.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

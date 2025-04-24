@@ -9,95 +9,65 @@
 
 struct InverterSettings {
     InverterSettings(const QJsonObject& inv) {
+		qDebug() << "Settings::InverterSettings(const QJsonObject& inv)";
+        qDebug() << inv;
+
         if (inv.contains("device")) {
-			m_device = inv.value("device").toString();
+            m_device = inv.value("device").toString();
         }
-
-        if (inv.contains("parity")) {
-			m_parity = inv.value("parity").toString();
+        if (inv.contains("manufacturer")) {
+            m_manufacturer = inv.value("manufacturer").toString();
         }
-
+        if (inv.contains("model")) {
+            m_model = inv.value("model").toString();
+        }
         if (inv.contains("instance")) {
-			m_instance = inv.value("instance").toString();
-        }
-
-        if (inv.contains("baud")) {
-			m_baud = inv.value("baud").toInt();
-        }
-
-        if (inv.contains("data_bits")) {
-			m_dataBits = inv.value("data_bits").toInt();
-        }
-
-        if (inv.contains("stop_bits")) {
-			m_stopBits = inv.value("stop_bits").toInt();
-        }
-
-        if (inv.contains("response_time")) {
-			m_responseTime = inv.value("response_time").toInt();
-        }
-
-        if (inv.contains("number_of_retries")) {
-			m_numberOfRetries = inv.value("number_of_retries").toInt();
-        }
-
-        if (inv.contains("driver")) {
-			m_driver = inv.value("driver").toString();
+            m_instance = inv.value("instance").toString();
         }
     }
 
+	InverterSettings(const QString& device, const QString& manufacturer, const QString& model, const QString& instance, int reportTimeout = 10000)
+		: m_device(device)
+		, m_manufacturer(manufacturer)
+		, m_model(model)
+		, m_instance(instance)
+        , m_reportTimeout(reportTimeout){
+	}
+
+    InverterSettings() = default;
+
     QString m_device = "/dev/ttyUSB0";
-    QString m_parity = "none";
+    QString m_manufacturer = "Default";
+    QString m_model = "Default";
     QString m_instance = "Instance 1";
-    int m_baud = 9600;
-    int m_dataBits = 8;
-    int m_stopBits = 1;
-    int m_responseTime = 1000;
-    int m_numberOfRetries = 3;
-    QString m_driver = "Deye";
+	int m_reportTimeout = 10000; //10s
 
     QString device() const { return m_device; }
-    QString parity() const { return m_parity; }
+    QString manufacturer() const { return m_manufacturer; }
+    QString model() const { return m_model; }
     QString instance() const { return m_instance; }
-    int baud() const { return m_baud; }
-    int dataBits() const { return m_dataBits; }
-    int stopBits() const { return m_stopBits; }
-    int responseTime() const { return m_responseTime; }
-    int numberOfRetries() const { return m_numberOfRetries; }
-    QString driver() const { return m_driver; }
+	int reportTimeout() const { return m_reportTimeout; }
 
     void setDevice(const QString& device) { m_device = device; }
-    void setParity(const QString& parity) { m_parity = parity; }
+    void setManufacturer(const QString& manufacturer) { m_manufacturer = manufacturer; }
+    void setModel(const QString& model) { m_model = model; }
     void setInstance(const QString& instance) { m_instance = instance; }
-    void setBaud(int baud) { m_baud = baud; }
-    void setDataBits(int dataBits) { m_dataBits = dataBits; }
-    void setStopBits(int stopBits) { m_stopBits = stopBits; }
-    void setResponseTime(int responseTime) { m_responseTime = responseTime; }
-    void setNumberOfRetries(int numberOfRetries) { m_numberOfRetries = numberOfRetries; }
-    void setDriver(const QString& driver) { m_driver = driver; }
+	void setReportTimeout(int timeout) { m_reportTimeout = timeout; }
 
     // toString method to convert the struct to a readable string
     QString toString() const {
         return QString("InverterSettings {\n"
             "  instance: %1\n"
             "  device: %2\n"
-            "  driver: %3\n"
-            "  baud: %4\n"
-            "  parity: %5\n"
-            "  dataBits: %6\n"
-            "  stopBits: %7\n"
-            "  responseTime: %8\n"
-            "  numberOfRetries: %9\n"
+            "  manufacturer: %3\n"
+            "  model: %4\n"
+			"  reportTimeout: %5\n"
             "}")
             .arg(m_instance)
             .arg(m_device)
-            .arg(m_driver)
-            .arg(m_baud)
-            .arg(m_parity)
-            .arg(m_dataBits)
-            .arg(m_stopBits)
-            .arg(m_responseTime)
-            .arg(m_numberOfRetries);
+            .arg(m_manufacturer)
+            .arg(m_model)
+            .arg(m_reportTimeout);
     }
 
     // Convert to QJsonObject
@@ -105,13 +75,9 @@ struct InverterSettings {
         QJsonObject obj;
         obj["instance"] = m_instance;
         obj["device"] = m_device;
-        obj["driver"] = m_driver;
-        obj["baud"] = m_baud;
-        obj["parity"] = m_parity;
-        obj["data_bits"] = m_dataBits;
-        obj["stop_bits"] = m_stopBits;
-        obj["response_time"] = m_responseTime;
-        obj["number_of_retries"] = m_numberOfRetries;
+        obj["manufacturer"] = m_manufacturer;
+        obj["model"] = m_model;
+		obj["reportTimeout"] = m_reportTimeout;
         return obj;
     }
 

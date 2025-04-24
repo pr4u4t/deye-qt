@@ -1,0 +1,540 @@
+{
+  "manufacturer": "deye",
+  "model": "3p",
+  "type": "modbus",
+  "settings": {
+    "port": {
+      "serial": {
+        "parity": "none",
+        "baud": 9600,
+        "data_bits": 8,
+        "stop_bits": 1
+      }
+    },
+    "response_time": 1000,
+    "number_of_retries": 3,
+    "server_address": 1
+  },
+  "map": [
+    {
+      "name": "AC Temperature",
+      "unit": "°C",
+      "device_class": "temperature",
+      "id": "ac_temp",
+      "unique_id": "deye_ac_temp_001",
+      "scale_factor": 0.01,
+      "register": 541,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Battery Temperature",
+      "unit": "°C",
+      "device_class": "temperature",
+      "id": "battery_temp",
+      "unique_id": "deye_battery_temp_002",
+      "scale_factor": 0.01,
+      "register": 586,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "DC Temperature",
+      "unit": "°C",
+      "device_class": "temperature",
+      "id": "dc_temp",
+      "unique_id": "deye_dc_temp_003",
+      "scale_factor": 0.01,
+      "register": 540,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Battery SOC",
+      "unit": "%",
+      "device_class": "battery",
+      "id": "battery_soc",
+      "unique_id": "deye_battery_capacity_004",
+      "scale_factor": 1.0,
+      "register": 588,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Battery Current",
+      "unit": "mA",
+      "device_class": "current",
+      "id": "battery_current",
+      "unique_id": "deye_battery_current_006",
+      "scale_factor": 0.01,
+      "register": 591,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Battery Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "battery_power",
+      "unique_id": "deye_battery_power_007",
+      "scale_factor": 1.0,
+      "register": 590,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Battery Voltage",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "battery_voltage",
+      "unique_id": "deye_battery_voltage_008",
+      "scale_factor": 0.01,
+      "register": 587,
+      "data_type": "USHORT"
+    },
+    {
+      "name": "Current L1",
+      "unit": "A",
+      "device_class": "current",
+      "id": "current_l1",
+      "unique_id": "deye_current_l1_009",
+      "scale_factor": 0.01,
+      "register": 630,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Current L2",
+      "unit": "A",
+      "device_class": "current",
+      "id": "current_l2",
+      "unique_id": "deye_current_l2_010",
+      "scale_factor": 0.01,
+      "register": 631,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Current L3",
+      "unit": "A",
+      "device_class": "current",
+      "id": "current_l3",
+      "unique_id": "deye_current_l3_011",
+      "scale_factor": 0.01,
+      "register": 632,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Grid Voltage L1",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "grid_voltage_l1",
+      "unique_id": "deye_grid_voltage_l1_012",
+      "scale_factor": 0.1,
+      "register": 598,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Grid Voltage L2",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "grid_voltage_l2",
+      "unique_id": "deye_grid_voltage_l2_013",
+      "scale_factor": 0.1,
+      "register": 599,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Grid Voltage L3",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "grid_voltage_l3",
+      "unique_id": "deye_grid_voltage_l3_014",
+      "scale_factor": 0.1,
+      "register": 600,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Load Voltage L1",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "load_voltage_l1",
+      "unique_id": "deye_load_voltage_l1_015",
+      "scale_factor": 0.1,
+      "register": 644,
+      "data_type": "USHORT"
+    },
+    {
+      "name": "Load Voltage L2",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "load_voltage_l2",
+      "unique_id": "deye_load_voltage_l2_016",
+      "scale_factor": 0.1,
+      "register": 645,
+      "data_type": "USHORT"
+    },
+    {
+      "name": "Load Voltage L3",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "load_voltage_l3",
+      "unique_id": "deye_load_voltage_l3_017",
+      "scale_factor": 0.1,
+      "register": 646,
+      "data_type": "USHORT"
+    },
+    {
+      "name": "PV1 Voltage",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "pv1_voltage",
+      "unique_id": "deye_pv1_voltage_018",
+      "scale_factor": 0.1,
+      "register": 676,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "PV2 Voltage",
+      "unit": "V",
+      "device_class": "voltage",
+      "id": "pv2_voltage",
+      "unique_id": "deye_pv2_voltage_019",
+      "scale_factor": 0.1,
+      "register": 678,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "PV1 Current",
+      "unit": "A",
+      "device_class": "current",
+      "id": "pv1_current",
+      "unique_id": "deye_pv1_current_020",
+      "scale_factor": 0.1,
+      "register": 677,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "PV2 Current",
+      "unit": "A",
+      "device_class": "current",
+      "id": "pv2_current",
+      "unique_id": "deye_pv2_current_021",
+      "scale_factor": 0.1,
+      "register": 679,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "PV1 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "pv1_input_power",
+      "unique_id": "deye_pv1_power_022",
+      "scale_factor": 1.0,
+      "register": 672,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "PV2 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "pv2_power",
+      "unique_id": "deye_pv2_power_023",
+      "scale_factor": 1.0,
+      "register": 673,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Day Load Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "day_load_power",
+      "unique_id": "deye_day_load_power_024",
+      "scale_factor": 1.0,
+      "register": 526,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "External CT L1 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "external_ct_l1_power",
+      "unique_id": "deye_external_ct_l1_power_025",
+      "scale_factor": 1.0,
+      "register": 616,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "External CT L2 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "external_ct_l2_power",
+      "unique_id": "deye_external_ct_l2_power_026",
+      "scale_factor": 1.0,
+      "register": 617,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "External CT L3 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "external_ct_l3_power",
+      "unique_id": "deye_external_ct_l3_power_027",
+      "scale_factor": 1.0,
+      "register": 618,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Gen Port Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "gen_port_power",
+      "unique_id": "deye_gen_port_power_028",
+      "scale_factor": 1.0,
+      "register": 667,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "GridSell Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "gridsell_power",
+      "unique_id": "deye_gridsell_power_029",
+      "scale_factor": 1.0,
+      "register": 525,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Internal CT L1 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "internal_ct_l1_power",
+      "unique_id": "deye_internal_ct_l1_power_030",
+      "scale_factor": 1.0,
+      "register": 604,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Internal CT L2 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "internal_ct_l2_power",
+      "unique_id": "deye_internal_ct_l2_power_031",
+      "scale_factor": 1.0,
+      "register": 605,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Internal CT L3 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "internal_ct_l3_power",
+      "unique_id": "deye_internal_ct_l3_power_032",
+      "scale_factor": 1.0,
+      "register": 606,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Inverter L1 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "inverter_l1_power",
+      "unique_id": "deye_inverter_l1_power_033",
+      "scale_factor": 1.0,
+      "register": 633,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Inverter L2 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "inverter_l2_power",
+      "unique_id": "deye_inverter_l2_power_034",
+      "scale_factor": 1.0,
+      "register": 634,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Inverter L3 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "inverter_l3_power",
+      "unique_id": "deye_inverter_l3_power_035",
+      "scale_factor": 1.0,
+      "register": 635,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Load L1 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "load_l1_power",
+      "unique_id": "deye_load_l1_power_036",
+      "scale_factor": 1.0,
+      "register": 650,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Load L2 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "load_l2_power",
+      "unique_id": "deye_load_l2_power_037",
+      "scale_factor": 1.0,
+      "register": 651,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Load L3 Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "load_l3_power",
+      "unique_id": "deye_load_l3_power_038",
+      "scale_factor": 1.0,
+      "register": 652,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Total Grid Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "total_grid_power",
+      "unique_id": "deye_total_grid_power_039",
+      "scale_factor": 1.0,
+      "register": 625,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Total Load Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "total_load_power",
+      "unique_id": "deye_total_load_power_040",
+      "scale_factor": 1.0,
+      "register": 653,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Total Active IN Power",
+      "unit": "W",
+      "device_class": "power",
+      "id": "total_active_in_power",
+      "unique_id": "deye_total_active_in_power_041",
+      "scale_factor": 1.0,
+      "register": 607,
+      "data_type": "SSHORT"
+    },
+    {
+      "name": "Daily Battery Charge",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "daily_battery_charge",
+      "unique_id": "deye_daily_battery_charge_042",
+      "scale_factor": 0.1,
+      "register": 514,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Daily Battery Discharge",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "daily_battery_discharge",
+      "unique_id": "deye_daily_battery_discharge_043",
+      "scale_factor": 0.1,
+      "register": 515,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Daily Energy Bought",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "daily_energy_bought",
+      "unique_id": "deye_daily_energy_bought_044",
+      "scale_factor": 0.1,
+      "register": 520,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Daily Energy Sold",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "daily_energy_sold",
+      "unique_id": "deye_daily_energy_sold_045",
+      "scale_factor": 0.1,
+      "register": 521,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Daily Load Consumption",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "daily_load_consumption",
+      "unique_id": "deye_daily_load_consumption_046",
+      "scale_factor": 0.01,
+      "register": 526,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Daily Production",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "daily_production",
+      "unique_id": "deye_daily_production_047",
+      "scale_factor": 0.1,
+      "register": 529,
+      "data_type": "SHORT"
+    },
+    {
+      "name": "Total Battery Charge",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "total_battery_charge",
+      "unique_id": "deye_total_battery_charge_048",
+      "scale_factor": 0.01,
+      "register": 516,
+      "data_type": "DWORD"
+    },
+    {
+      "name": "Total Battery Discharge",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "total_battery_discharge",
+      "unique_id": "deye_total_battery_discharge_050",
+      "scale_factor": 0.01,
+      "register": 518,
+      "data_type": "DWORD"
+    },
+    {
+      "name": "Total Energy Bought",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "total_energy_bought",
+      "unique_id": "deye_total_energy_bought_052",
+      "scale_factor": 0.1,
+      "register": 522,
+      "data_type": "DWORD"
+    },
+    {
+      "name": "Total Energy Sold",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "total_energy_sold",
+      "unique_id": "deye_total_energy_sold_054",
+      "scale_factor": 0.01,
+      "register": 524,
+      "data_type": "DWORD"
+    },
+    {
+      "name": "Total Load Consumption",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "total_load_consumption",
+      "unique_id": "deye_total_load_consumption_055",
+      "scale_factor": 0.1,
+      "register": 527,
+      "data_type": "DWORD"
+    },
+    {
+      "name": "Total Production",
+      "unit": "kWh",
+      "device_class": "energy",
+      "id": "total_production",
+      "unique_id": "deye_total_production_057",
+      "scale_factor": 0.1,
+      "register": 534,
+      "data_type": "DWORD"
+    }
+  ]
+}

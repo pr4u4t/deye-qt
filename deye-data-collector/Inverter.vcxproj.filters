@@ -23,54 +23,13 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <QtMoc Include="src\deye.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="src\httpserver.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="src\mqttclient.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="src\inverter.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="src\dummy.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
-    <QtMoc Include="src\output.h">
-      <Filter>Header Files</Filter>
-    </QtMoc>
+    <ClCompile Include="src\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\main.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\settings.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="src\utils.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="src\deye.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\httpserver.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\utils.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\dummy.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="src\mqttclient.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
   </ItemGroup>
 </Project>

@@ -4,6 +4,31 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 VisualStudioVersion = 17.13.35806.99
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Inverter", "deye-data-collector\Inverter.vcxproj", "{B1AA9256-DAE2-4D79-92CA-8E8448DE000E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E} = {6D406B4B-B5CA-45A6-871E-6129309E0E6E}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Base", "deye-data-collector\lib\Base\Base.vcxproj", "{6D406B4B-B5CA-45A6-871E-6129309E0E6E}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "InverterDesktop", "InverterDesktop\InverterDesktop.vcxproj", "{E45699EA-66A4-4C89-ACAF-228E76A78278}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E} = {6D406B4B-B5CA-45A6-871E-6129309E0E6E}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ModbusTester", "ModbusTester\ModbusTester.vcxproj", "{806C3424-AF96-4D73-849E-C00CFC59D4FC}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E} = {6D406B4B-B5CA-45A6-871E-6129309E0E6E}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "BaseTest", "BaseTest\BaseTest.vcxproj", "{774FEE11-B0A7-4798-AEF0-A39A60448DE7}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E} = {6D406B4B-B5CA-45A6-871E-6129309E0E6E}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SerialInfo", "SerialInfo\SerialInfo.vcxproj", "{1249B1D9-E66E-4022-82FD-70FC23F04DA7}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E} = {6D406B4B-B5CA-45A6-871E-6129309E0E6E}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +40,26 @@ Global
 		{B1AA9256-DAE2-4D79-92CA-8E8448DE000E}.Debug|x64.Build.0 = Debug|x64
 		{B1AA9256-DAE2-4D79-92CA-8E8448DE000E}.Release|x64.ActiveCfg = Release|x64
 		{B1AA9256-DAE2-4D79-92CA-8E8448DE000E}.Release|x64.Build.0 = Release|x64
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E}.Debug|x64.ActiveCfg = Debug|x64
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E}.Debug|x64.Build.0 = Debug|x64
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E}.Release|x64.ActiveCfg = Release|x64
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E}.Release|x64.Build.0 = Release|x64
+		{E45699EA-66A4-4C89-ACAF-228E76A78278}.Debug|x64.ActiveCfg = Debug|x64
+		{E45699EA-66A4-4C89-ACAF-228E76A78278}.Debug|x64.Build.0 = Debug|x64
+		{E45699EA-66A4-4C89-ACAF-228E76A78278}.Release|x64.ActiveCfg = Release|x64
+		{E45699EA-66A4-4C89-ACAF-228E76A78278}.Release|x64.Build.0 = Release|x64
+		{806C3424-AF96-4D73-849E-C00CFC59D4FC}.Debug|x64.ActiveCfg = Debug|x64
+		{806C3424-AF96-4D73-849E-C00CFC59D4FC}.Debug|x64.Build.0 = Debug|x64
+		{806C3424-AF96-4D73-849E-C00CFC59D4FC}.Release|x64.ActiveCfg = Release|x64
+		{806C3424-AF96-4D73-849E-C00CFC59D4FC}.Release|x64.Build.0 = Release|x64
+		{774FEE11-B0A7-4798-AEF0-A39A60448DE7}.Debug|x64.ActiveCfg = Debug|x64
+		{774FEE11-B0A7-4798-AEF0-A39A60448DE7}.Debug|x64.Build.0 = Debug|x64
+		{774FEE11-B0A7-4798-AEF0-A39A60448DE7}.Release|x64.ActiveCfg = Release|x64
+		{774FEE11-B0A7-4798-AEF0-A39A60448DE7}.Release|x64.Build.0 = Release|x64
+		{1249B1D9-E66E-4022-82FD-70FC23F04DA7}.Debug|x64.ActiveCfg = Debug|x64
+		{1249B1D9-E66E-4022-82FD-70FC23F04DA7}.Debug|x64.Build.0 = Debug|x64
+		{1249B1D9-E66E-4022-82FD-70FC23F04DA7}.Release|x64.ActiveCfg = Release|x64
+		{1249B1D9-E66E-4022-82FD-70FC23F04DA7}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -22,23 +22,44 @@ class Dummy : public Inverter {
     Q_OBJECT
 
 public:
-    Dummy(const InverterSettings& settings, QObject* parent = nullptr);
+    Dummy(const InverterSettings& settings, const QJsonObject& def, QObject* parent = nullptr);
 
-    virtual ~Dummy();
+    virtual ~Dummy() = default;
 
     bool connectDevice() override;
 
     void disconnectDevice() override;
 
-    void readReport() override;
+    bool readReport() override;
+
+	bool isConnected() const override {
+		return true;
+	}
+
+    QJsonObject execReport() override {
+        readReport();
+        return report();
+    }
+
+	QString errorString() const override {
+		return QString();
+	}
+
+    bool isBusy() const override {
+        return false;
+    }
+
+    void readById(const QString& uid) override;
 
 private:
-    float sensorValue(const /*signed*/ qint16 data, float scale) const; //<<<--- signed short
-    float sensorValue(const /*unsigned*/ quint16 data, float scale) const; //<<<--- unsigned short
-    float sensorValue(const /*signed*/ qint16 low, const qint16 high, float scale) const;
+    double sensorValue(const /*signed*/ qint16 data, double scale) const; //<<<--- signed short
+    double sensorValue(const /*unsigned*/ quint16 data, double scale) const; //<<<--- unsigned short
+    double sensorValue(const /*signed*/ qint16 low, const qint16 high, double scale) const;
+
+    double genValue(const Sensor& sensor) const;
 
     template<typename T>
-    T generateRandom(T min = std::numeric_limits<T>::min(),T max = std::numeric_limits<T>::max()) {
+    T generateRandom(T min = std::numeric_limits<T>::min(),T max = std::numeric_limits<T>::max()) const {
         static std::random_device rd;
         static std::mt19937 gen(rd());
         std::uniform_int_distribution<T> dist(min, max);
@@ -61,7 +82,7 @@ private:
         return -1;
     }
 
-    QVector<Sensor> createSensorList() const;
+    const QVector<Sensor> createSensorList(const QJsonObject& def) const;
 };
 
 #endif
