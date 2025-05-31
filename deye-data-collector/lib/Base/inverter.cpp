@@ -17,6 +17,9 @@ QString Inverter::model() const {
     return m_def["model"].toString();
 }
 
+QString Inverter::uuid() const {
+    return m_uuid;
+}
 const QJsonObject& Inverter::report() const {
     return m_report;
 }

@@ -1,2 +1,9 @@
 {
+    "deye": {
+        "device": "COM1",
+        "instance": "deye",
+        "manufacturer": "deye",
+        "model": "3p",
+        "reportTimeout": 10000
+    }
 }

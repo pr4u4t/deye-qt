@@ -38,27 +38,6 @@ bool config_load(const QString &path, QJsonObject &config) {
     return true;
 }
 
-void serial_port_dump(){
-    qDebug() << "void serial_port_dump()";
-    const auto serialPortInfos = QSerialPortInfo::availablePorts();
-    for (const QSerialPortInfo &portInfo : serialPortInfos) {
-        qDebug() << "\n"
-                << "Port:" << portInfo.portName() << "\n"
-                << "Location:" << portInfo.systemLocation() << "\n"
-                << "Description:" << portInfo.description() << "\n"
-                << "Manufacturer:" << portInfo.manufacturer() << "\n"
-                << "Serial number:" << portInfo.serialNumber() << "\n"
-                << "Vendor Identifier:"
-                << (portInfo.hasVendorIdentifier()
-                    ? QByteArray::number(portInfo.vendorIdentifier(), 16)
-                    : QByteArray()) << "\n"
-                << "Product Identifier:"
-                << (portInfo.hasProductIdentifier()
-                    ? QByteArray::number(portInfo.productIdentifier(), 16)
-                    : QByteArray());
-    }
-}
-
 void debug_arguments(int& argc, char** argv) {
     qDebug() << "<<<<<<<<<<< Arguments";
     for (int j = 0; j < argc; ++j) {
@@ -68,14 +47,7 @@ void debug_arguments(int& argc, char** argv) {
 }
 
 Inverter* choose_driver(const InverterSettings& settings) {
-    qDebug() << "Inverter* choose_driver(const Settings& settings)";
-    if (settings.driver().toLower() == "deye") {
-        return new Deye(settings);
-    }
-
-    if (settings.driver().toLower() == "dummy") {
-        return new Dummy(settings);
-    }
+    
 
     return nullptr;
 }
@@ -88,27 +60,6 @@ void setup_parser(QCommandLineParser& parser) {
 
     parser.addOption({ {"e", "verbosity"}, "Set verbosity level (0-3).", "verbosity" });
     parser.addOption({ {"c", "config"}, "Configuration file path", "config" });
-
-    /*
-    parser.addOption({ {"n", "listen"}, "Listen port number", "listen" });
-    parser.addOption({ {"a", "instance"}, "Instance name", "instance" });
-    parser.addOption({ {"m", "http_server"}, "Whether to start http server or not <true|false>", "httpserver" });
-    parser.addOption({ {"q", "mqtt_client"}, "Whether to use mqtt client<true|false>", "mqttclient" });
-    parser.addOption({ {"g", "driver"}, "Driver to use <Deye|Dummy>", "driver" });
-    parser.addOption({ {"o", "loop"}, "Whether to execute reading in loop <true|false>", "loop" });
-    parser.addOption({ {"k", "ports"}, "Whether to list local modbus ports <true|false>", "ports" });
-    parser.addOption({ {"z", "mqtt_host"}, "MQTT broker hostname or IP address", "mqtt_host" });
-    parser.addOption({ {"u", "mqtt_user"}, "Username for MQTT authentication", "mqtt_user" });
-    parser.addOption({ {"w", "mqtt_password"}, "Password for MQTT authentication", "mqtt_password" });
-    parser.addOption({ {"d", "device"}, "Open serial port <device>.", "device" });
-    parser.addOption({ {"p", "parity"}, "Set parity (none, even, odd, mark, space).", "parity" });
-    parser.addOption({ {"b", "baud"}, "Set baud rate (e.g., 9600, 115200).", "baud" });
-    parser.addOption({ {"l", "data_bits"}, "Set number of data bits (5, 6, 7, or 8).", "dataBits" });
-    parser.addOption({ {"s", "stop_bits"}, "Set number of stop bits (1 or 2).", "stopBits" });
-    parser.addOption({ {"t", "response_time"}, "Set response timeout in milliseconds.", "responseTime" });
-    parser.addOption({ {"r", "number_of_retries"}, "Set number of retries for communication errors.", "numberOfRetries" });
-    parser.addOption({ {"i", "interval"}, "Loop <interval>.", "interval" });
-    */
 }
 
 void load_settings(Settings& settings, const QCommandLineParser& parser) {
@@ -204,7 +155,7 @@ int main(int argc, char** argv){
     QCommandLineParser parser;
     QTimer timer;
     QVector<Output*> outputs;
-	QVector<Inverter*> invs;
+	
 
     qDebug() << "***************************************************************";
     qDebug() << "*                  STARTING INVERTERS                         *";
@@ -222,10 +173,6 @@ int main(int argc, char** argv){
 
     load_settings(config, parser);
 
-    if (config.ports() == true) {
-        serial_port_dump();
-    }
-
     set_logger_verbosity(config);
     
 	for (const auto& set : config.inverters()) {
@@ -239,13 +186,13 @@ int main(int argc, char** argv){
 			qCritical() << "Failed to connect to inverter... quitting";
 			continue;
 		}
-		invs.push_back(inv);
+		//invs.push_back(inv);
     }
 
-	if (invs.size() == 0) {
-		qCritical() << "No inverters found... quitting";
-		return 1;
-	}
+	//if (invs.size() == 0) {
+	//	qCritical() << "No inverters found... quitting";
+	//	return 1;
+	//}
     
     if (config.httpserver()) {
         auto server = new HttpServer(config);
@@ -266,21 +213,22 @@ int main(int argc, char** argv){
         outputs.push_back(mqtt);
     }
 
-    for (int i = 0; i < invs.size(); ++i) {
-        for (int j = 0; j < outputs.size(); ++j) {
-			QObject::connect(invs[i], &Inverter::reportReady, outputs[j], &Output::update);
-        }
-    }
+    //for (int i = 0; i < invs.size(); ++i) {
+    //    for (int j = 0; j < outputs.size(); ++j) {
+	//		QObject::connect(invs[i], &Inverter::reportReady, outputs[j], &Output::update);
+    //    }
+    //}
 
     timer.setInterval(config.interval());
 
+    /*
     QObject::connect(&timer, &QTimer::timeout, [invs]() {
         qDebug() << "Report:" << QDateTime::currentDateTime().toString();
         for (int i = 0; i < invs.size(); ++i) {
             invs[i]->readReport();
         }
     });
-    
+    */
     timer.start();
 
     return app.exec();

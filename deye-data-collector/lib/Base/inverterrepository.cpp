@@ -155,7 +155,7 @@ std::optional<const QJsonObject> InverterRepository::find(const QString& manufac
 QStringList InverterRepository::definitions() const {
 	QDir dir(m_path);
 
-	return dir.entryList(QStringList() << ".json", QDir::Files | QDir::NoSymLinks);
+	return dir.entryList(QStringList() << "*.json", QDir::Files | QDir::NoSymLinks);
 }
 
 QStringList InverterRepository::inverterList() const {

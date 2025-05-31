@@ -30,6 +30,18 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SerialInfo", "SerialInfo\Se
 		{6D406B4B-B5CA-45A6-871E-6129309E0E6E} = {6D406B4B-B5CA-45A6-871E-6129309E0E6E}
 	EndProjectSection
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "NetworkFinder", "NetworkFinder\NetworkFinder.vcxproj", "{CB502374-215F-47D9-BBC8-57000B175422}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "InverterServer", "InverterServer\InverterServer.vcxproj", "{EEFF747E-9F34-44F5-80CB-8DD40CD74810}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E} = {6D406B4B-B5CA-45A6-871E-6129309E0E6E}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "InverterRemoteHMI", "InverterRemoteHMI\InverterRemoteHMI.vcxproj", "{4DE04019-1C06-4D81-B4DC-3F9BF85CCA12}"
+	ProjectSection(ProjectDependencies) = postProject
+		{6D406B4B-B5CA-45A6-871E-6129309E0E6E} = {6D406B4B-B5CA-45A6-871E-6129309E0E6E}
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -60,6 +72,18 @@ Global
 		{1249B1D9-E66E-4022-82FD-70FC23F04DA7}.Debug|x64.Build.0 = Debug|x64
 		{1249B1D9-E66E-4022-82FD-70FC23F04DA7}.Release|x64.ActiveCfg = Release|x64
 		{1249B1D9-E66E-4022-82FD-70FC23F04DA7}.Release|x64.Build.0 = Release|x64
+		{CB502374-215F-47D9-BBC8-57000B175422}.Debug|x64.ActiveCfg = Debug|x64
+		{CB502374-215F-47D9-BBC8-57000B175422}.Debug|x64.Build.0 = Debug|x64
+		{CB502374-215F-47D9-BBC8-57000B175422}.Release|x64.ActiveCfg = Release|x64
+		{CB502374-215F-47D9-BBC8-57000B175422}.Release|x64.Build.0 = Release|x64
+		{EEFF747E-9F34-44F5-80CB-8DD40CD74810}.Debug|x64.ActiveCfg = Debug|x64
+		{EEFF747E-9F34-44F5-80CB-8DD40CD74810}.Debug|x64.Build.0 = Debug|x64
+		{EEFF747E-9F34-44F5-80CB-8DD40CD74810}.Release|x64.ActiveCfg = Release|x64
+		{EEFF747E-9F34-44F5-80CB-8DD40CD74810}.Release|x64.Build.0 = Release|x64
+		{4DE04019-1C06-4D81-B4DC-3F9BF85CCA12}.Debug|x64.ActiveCfg = Debug|x64
+		{4DE04019-1C06-4D81-B4DC-3F9BF85CCA12}.Debug|x64.Build.0 = Debug|x64
+		{4DE04019-1C06-4D81-B4DC-3F9BF85CCA12}.Release|x64.ActiveCfg = Release|x64
+		{4DE04019-1C06-4D81-B4DC-3F9BF85CCA12}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

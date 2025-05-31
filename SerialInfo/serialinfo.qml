@@ -14,24 +14,28 @@ Window {
 
     property var serialPortsModel: []
 
+    onSerialPortsModelChanged: {
+        refreshButton.spinning = false
+    }
+
     Button {
         id: refreshButton
+        width: 120
+        height: 35
+        text: ""
+        property bool spinning: false
+
         anchors {
             top: parent.top
             right: parent.right
             margins: 10
         }
-        text: "⟳ Refresh"
 
-        // Style configuration
-        width: 120
-        height: 35
         font {
             pixelSize: 14
             bold: true
         }
 
-        // Custom background with hover effect
         background: Rectangle {
             color: refreshButton.hovered ? "#1976D2" : "#2196F3"
             radius: 5
@@ -39,17 +43,46 @@ Window {
             border.width: 1
         }
 
-        // Text styling
-        contentItem: Text {
-            text: refreshButton.text
-            font: refreshButton.font
-            color: "white"
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
+        contentItem: Item {
+            anchors.fill: parent
+
+            Image {
+                id: refreshIcon
+                width: 16
+                height: 16
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.horizontalCenterOffset: -(refreshText.implicitWidth + 6) / 2
+                source: "qrc:/icons/refresh.svg"
+                rotation: 0
+                transformOrigin: Item.Center
+                NumberAnimation on rotation {
+                    id: rotationAnim
+                    from: 360
+                    to: 0
+                    duration: 1000
+                    loops: Animation.Infinite
+                    running: refreshButton.spinning
+                }
+            }
+
+            Text {
+                id: refreshText
+                text: "Refresh"
+                font: refreshButton.font
+                color: "white"
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.left: refreshIcon.right
+                anchors.leftMargin: 6
+            }
         }
 
-        onClicked: root.refreshRequested()
+        onClicked: {
+            refreshButton.spinning = true
+            root.refreshRequested()
+        }
     }
+
 
     Text {
         id: headerText

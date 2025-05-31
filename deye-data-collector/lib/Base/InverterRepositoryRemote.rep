@@ -1,0 +1,37 @@
+class InverterRepositoryRemote
+{
+    // Properties
+    PROP(QString path)
+
+    // Repository management
+    SLOT(QString create(const QString& manufacturer, const QString& model, const QString& name))
+    SLOT(QString createFromSettings(const QString& settingsJson, const QString& manufacturer, const QString& model))
+    SLOT(void remove(const QString& name))
+    SLOT(bool exists(const QString& name))
+    SLOT(QStringList inverterList())
+    SLOT(QStringList names())
+    SLOT(QStringList definitions())
+    SLOT(QStringList manufacturers())
+    SLOT(QStringList models(const QString& manufacturers))
+
+    // Inverter operations
+    SLOT(QByteArray getInverterInfo(const QString& name)) // JSON string
+    SLOT(QString getInverterReport(const QString& name)) // JSON string
+    SLOT(bool connectInverter(const QString& name))
+    SLOT(void disconnectInverter(const QString& name))
+    SLOT(bool readInverterReport(const QString& name))
+    SLOT(bool isInverterConnected(const QString& name))
+    SLOT(bool isInverterBusy(const QString& name))
+    SLOT(QString getInverterError(const QString& name))
+    SLOT(void readInverterById(const QString& name, const QString& uid))
+    SLOT(QString execInverterReport(const QString& name)) // JSON string
+
+    // Signals
+    SIGNAL(inverterCreated(const QString& name))
+    SIGNAL(inverterRemoved(const QString& name))
+    SIGNAL(inverterReportReady(const QString& name, const QString& reportJson))
+    SIGNAL(inverterConnected(const QString& name))
+    SIGNAL(inverterDisconnected(const QString& name))
+    SIGNAL(inverterError(const QString& name, const QString& error))
+    SIGNAL(inverterSensorUpdated(const QString& name, const QString& sensorId, const QString& valueJson))
+}

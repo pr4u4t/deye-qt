@@ -2,20 +2,37 @@ import QtQuick 6.8
 import QtQuick.Controls 6.8
 import QtQuick.Layouts 6.8
 import QtQuick.Window 6.8
+import Inverter 1.0
 
-Page {
+ViewPage {
     id: addInverter
     title: "Add New Inverter"
 
-        property string nameText: ""
-        property string manufacturerText: ""
-        property string modelText: ""
-        property string pathText: ""
+    property string nameText: ""
+    property string manufacturerText: ""
+    property string modelText: ""
+    property string pathText: ""
 
-        property bool nameError: false
-        property bool manufacturerError: false
-        property bool modelError: false
-        property bool pathError: false
+    property bool nameError: false
+    property bool manufacturerError: false
+    property bool modelError: false
+    property bool pathError: false
+
+    FocusScope {
+        id: rootFocusScope
+        anchors.fill: parent
+
+        // Background TapHandler to catch taps
+        TapHandler {
+            id: backgroundTapHandler
+            //anchors.fill: parent
+            onTapped: {
+                console.log("tapped!")
+                //textField.focus = false // Clear focus from TextField
+                rootFocusScope.focus = true // Optional: Give focus to root
+            }
+        }
+
 
         ColumnLayout {
             spacing: 10
@@ -35,8 +52,8 @@ Page {
                 TextField {
                     id: nameField
                     placeholderText: "Instance Name"
-                    font: myCombo.font
-                    padding: myCombo.padding
+                    font: manufacturerComboBox.font
+                    padding: manufacturerComboBox.padding
                     Layout.fillWidth: true
                 }
 
@@ -89,7 +106,7 @@ Page {
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                 }
                 ComboBox {
-                    id: pathField
+                    id: pathComboBox
                     editable: true
                     model: SerialPortManager.portNames()
                     Layout.fillWidth: true
@@ -111,7 +128,10 @@ Page {
 
                 Button {
                     text: "Cancel"
-                    onClicked: addDialog.close()
+                    onClicked: {
+                        console.log("close clicked");
+                        addInverter.requestPop("AddInverter.qml");
+                    }
                 }
 
                 Button {
@@ -120,42 +140,65 @@ Page {
                     onClicked: {
                         let valid = true;
 
-                        addDialog.nameError = addDialog.nameText.trim() === "";
-                        addDialog.manufacturerError = addDialog.manufacturerText.trim() === "";
-                        addDialog.modelError = addDialog.modelText.trim() === "";
-                        addDialog.pathError = addDialog.pathText.trim() === "";
+                        addInverter.nameError = nameField.text.trim() === "";
+                        addInverter.manufacturerError = manufacturerComboBox.currentText.trim() === "";
+                        addInverter.modelError = modelComboBox.currentText.trim() === "";
+                        addInverter.pathError = pathComboBox.currentText.trim() === "";
 
-                        valid = !addDialog.nameError && !addDialog.manufacturerError &&
-                                !addDialog.modelError && !addDialog.pathError;
+                        console.log(`name error: ${addInverter.nameError}`);
+                        console.log(`manufacturer error: ${addInverter.manufacturerError}`);
+                        console.log(`model error: ${addInverter.modelError}`);
+                        console.log(`path error: ${addInverter.pathError}`);
+
+                        valid = !addInverter.nameError && !addInverter.manufacturerError &&
+                                !addInverter.modelError && !addInverter.pathError;
+
+                        console.log(`valid: ${valid}`);
 
                         if (valid) {
                             console.log("All fields OK — proceed")
                             const setts = {
-                                instance: addDialog.nameText.trim(),
-                                device: addDialog.pathText.trim(),
-                                manufacturer: addDialog.manufacturerText.trim(),
-                                model: addDialog.modelText.trim()
+                                instance: nameField.text.trim(),
+                                device: pathComboBox.currentText.trim(),
+                                manufacturer: manufacturerComboBox.currentText.trim(),
+                                model: modelComboBox.currentText.trim()
                             }
                             let inv = InverterRepository.create(setts, setts.manufacturer, setts.model);
-                            inv.connectDevice();
-                            inv.readReport();
                             if(inv === null){
                                 console.log("Failed to create inverter instance");
+                                addInverter.notify("warning", "Failed to create inverter instance");
                             } else {
-                                addDialog.close()
+                                addInverter.notify(null, "Created inverter");
+                                /*
                                 root.inverters.push({
                                     name: inv.instance,
                                     model: inv.model,
                                     manufacturer: inv.manufacturer,
                                     path: inv.path
-                                })
+                                });
                                 inverterList.model = root.inverters;
+                                */
+
+                                if(inv.connectDevice() !== true){
+                                    console.log("Failed to connect inverter");
+                                    addInverter.notify("warning", "Failed to connect inverter");
+                                } else {
+                                    addInverter.notify(null, "Connected to inverter");
+                                }
+
+                                if(inv.isConnected()){
+                                    inv.readReport();
+                                }
+
+                                addInverter.requestPop("AddInverter.qml");
                             }
                         } else {
-                            console.log("Some fields are empty");
+                            console.log("Some fields are empty or invalid");
+                            addInverter.notify("warning", "Some fields are empty or invalid");
                         }
                     }
                 }
             }
         }
     }
+}

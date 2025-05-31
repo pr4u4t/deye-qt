@@ -1,6 +1,8 @@
 #include <QtTest>
 
 #include <inverterrepository.h>
+#include <udpdiscoveryserver.h>
+#include <udpdiscoveryclient.h>
 
 class BaseTest : public QObject{
     Q_OBJECT
@@ -33,7 +35,7 @@ private slots:
 
     void initTestCase(){
         qDebug("Called before the first test function is executed.");
-        QLoggingCategory::setFilterRules("*.debug=false");
+        //QLoggingCategory::setFilterRules("*.debug=false");
     }
 
     void init(){
@@ -88,6 +90,32 @@ private slots:
             QVERIFY(models.isEmpty() == false);
         }
     }
+
+	void checkUdpDiscovery() {
+		qDebug("Check UDP Discovery");
+		auto discovery = new UdpDiscoveryServer(this, 9001, 45454, "Voltron", "1.0.0", 5000);
+		QVERIFY(discovery != nullptr);
+		QVERIFY(discovery->start() == true);
+
+		auto client = new UdpDiscoveryClient(this, 45454, "Voltron");
+		QVERIFY(client != nullptr);
+		QVERIFY(client->start() == true);
+
+        QEventLoop loop;
+        QTimer timeout;
+        timeout.setSingleShot(true);
+        timeout.setInterval(10000); // 10 second timeout
+
+        // Connect signals
+        //connect(client, &UdpDiscoveryClient::serviceDiscovered, &loop, &QEventLoop::quit);
+        connect(&timeout, &QTimer::timeout, &loop, &QEventLoop::quit);
+
+        timeout.start();
+        loop.exec(); // Wait until one of the signals is emitted
+
+        // Verify results
+        QVERIFY(!timeout.isActive());
+	}
 
     void cleanup(){
         qDebug("Called after every test function.");

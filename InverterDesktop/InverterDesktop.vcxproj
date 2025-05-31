@@ -79,6 +79,11 @@
     <Link>
       <AdditionalDependencies>$(SolutionDir)$(Platform)\$(Configuration)\Base.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
+    <PostBuildEvent>
+      <Command>xcopy /E /Y /I "$(SolutionDir)InverterHMI" "$(SolutionDir)$(Platform)\$(Configuration)\InverterHMI"
+xcopy /E /Y /I "$(SolutionDir)deye-data-collector/inverters" "$(SolutionDir)$(Platform)\$(Configuration)\inverters"
+</Command>
+    </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
     <ClCompile>

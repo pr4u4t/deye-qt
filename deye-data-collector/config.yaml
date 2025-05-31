@@ -17,13 +17,8 @@ options:
   inverters:
     - instance: "Inverter 1"
       device: "/dev/ttyUSB0"
-      baud: 9600
-      parity: "none"
-      data_bits: 8
-      stop_bits: 1
-      response_time: 1000
-      number_of_retries: 3
-      driver: "deye"
+      manufacturer: "deye"
+      model: "3p"
       interval: 5000
   http_server: false
   http_port: 8080
@@ -36,13 +31,8 @@ schema:
   inverters:
     - instance: "str"
       device: "str"
-      baud: "int"
-      parity: "str"
-      data_bits: "int"
-      stop_bits: "int"
-      response_time: "int"
-      number_of_retries: "int"
-      driver: "str"
+      manufacturer: "str"
+      model: "str"
       interval: "int"
   http_server: "bool"
   http_port: "int"

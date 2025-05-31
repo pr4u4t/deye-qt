@@ -1,15 +1,21 @@
-import QtQuick 6.8
-import QtQuick.Controls 6.8
-import QtQuick.Layouts 6.8
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import Inverter 1.0
 
-Page {
+ViewPage {
     property var inverters: []
     id: invs
     property int currentTab: 0
 
-    signal requestPush(string elem)
+    function invertersInit(){
+        console.log("Inverters::invertersInit");
+        const names = InverterRepository.names();
+        inverters = names.map(name => ({ instance: name }));
+        console.log("Initialized inverters:", JSON.stringify(inverters));
+    }
 
-    function inverterCreated(name, inv){
+    function inverterCreated(name){
         console.log("Inverters::inverterCreated")
         if(inverters === undefined){
             console.log("inverters property not defined");
@@ -25,9 +31,14 @@ Page {
 
     Component.onCompleted: {
         console.log("Inverters::onCompleted")
-        const names = InverterRepository.names();
-        inverters = names.map(name => ({ instance: name }));
-        console.log("Initialized inverters:", JSON.stringify(inverters));
+
+        if(InverterRepository.isInitialized() !== true){
+            console.log("Repository is not yet initialized");
+            InverterRepository.initialized.connect(invs.invertersInit);
+        } else {
+            invertersInit();
+        }
+
         InverterRepository.inverterCreated.connect(invs.inverterCreated);
         InverterRepository.inverterRemoved.connect(invs.inverterRemoved);
     }

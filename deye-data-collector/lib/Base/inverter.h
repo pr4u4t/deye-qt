@@ -223,6 +223,7 @@ class Inverter : public QObject {
     Q_PROPERTY(QString model READ model)
     Q_PROPERTY(QString path READ path)
 	Q_PROPERTY(QString instance READ instance)
+    Q_PROPERTY(QString uuid READ uuid)
 
 public:
     Inverter(const InverterSettings& settings, const QJsonObject& def);
@@ -250,6 +251,8 @@ public:
     Q_INVOKABLE virtual bool isBusy() const = 0;
 
 	Q_INVOKABLE virtual void readById(const QString& uid) = 0;
+
+	Q_INVOKABLE QString uuid() const;
 
     const QJsonObject& report() const;
 
@@ -291,6 +294,7 @@ private:
     QVector<Sensor> m_dict;
 	InverterSettings m_settings;
 	QJsonObject m_def;
+    QString m_uuid;
 };
 
 //Q_DECLARE_INTERFACE(Inverter, "pl.ntsystems.Inverter/1.0")

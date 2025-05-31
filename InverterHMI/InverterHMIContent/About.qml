@@ -2,7 +2,7 @@ import QtQuick 6.8
 import QtQuick.Controls 6.8
 import QtQuick.Layouts 6.8
 
-Page {
+ViewPage {
     id: aboutPage
     title: "About"
 
@@ -20,38 +20,36 @@ Page {
         }
 
         Label {
-            text: "Version 1.0.0"
+            text: qsTr("Version 1.0.0")
             font.pixelSize: 16
             horizontalAlignment: Text.AlignHCenter
             Layout.alignment: Qt.AlignHCenter
         }
 
         Label {
-            text: "Developed by Your Name"
+            text: qsTr("Developed by Your Name")
             font.pixelSize: 16
             horizontalAlignment: Text.AlignHCenter
             Layout.alignment: Qt.AlignHCenter
         }
 
         Label {
-            text: "This application monitors and displays inverter data in real-time."
+            text: qsTr("This application monitors and displays inverter data in real-time.")
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignHCenter
             Layout.alignment: Qt.AlignHCenter
         }
 
-        /*
+
         Button {
-            text: "Back"
+            text: qsTr("Back")
             Layout.alignment: Qt.AlignHCenter
             onClicked: {
-                // Navigate back, or signal if needed
-                if (aboutPage.StackView) {
-                    aboutPage.StackView.pop()
-                }
+                console.log("About::back: clicked");
+                aboutPage.requestPop("About.qml");
             }
         }
-        */
+
     }
 }
 

@@ -6,8 +6,7 @@
 #include <QCommandLineOption>
 #include <QLoggingCategory>
 
-#include "deye.h"
-#include "dummy.h"
+#include "inverterrepository.h"
 #include "settings.h"
 
 #endif

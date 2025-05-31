@@ -21,6 +21,9 @@
       <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
       <Extensions>ts</Extensions>
     </Filter>
+    <Filter Include="replicas">
+      <UniqueIdentifier>{32a5e4d6-3e81-4542-80be-393958a27e04}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="settings.h">
@@ -58,6 +61,18 @@
     <QtMoc Include="inverterrepository.h">
       <Filter>Header Files</Filter>
     </QtMoc>
+    <QtMoc Include="udpdiscoveryserver.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="service.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="udpdiscoveryclient.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="inverterrepositoryserver.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="modbusinverter.cpp">
@@ -81,5 +96,19 @@
     <ClCompile Include="inverterrepository.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="udpdiscoveryserver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="udpdiscoveryclient.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="inverterrepositoryserver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <QtRepc Include="InverterRepositoryRemote.rep">
+      <Filter>replicas</Filter>
+    </QtRepc>
   </ItemGroup>
 </Project>

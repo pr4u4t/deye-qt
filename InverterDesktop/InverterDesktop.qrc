@@ -1,11 +1,15 @@
 <RCC>
     <qresource prefix="/InverterDesktop">
-        <file>view.qml</file>
         <file>icons/about.svg</file>
         <file>icons/home.svg</file>
         <file>icons/settings.svg</file>
         <file>icons/menu.svg</file>
         <file>icons/error.svg</file>
         <file>logo.png</file>
+        <file>icons/battery.svg</file>
+        <file>icons/electric-tower.svg</file>
+        <file>icons/house.svg</file>
+        <file>icons/solar-panel.svg</file>
+        <file>icons/inverter.svg</file>
     </qresource>
 </RCC>

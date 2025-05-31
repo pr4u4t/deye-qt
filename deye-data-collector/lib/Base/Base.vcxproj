@@ -37,7 +37,7 @@
   </ImportGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
     <QtInstall>6.8.2_msvc2022_64</QtInstall>
-    <QtModules>core;serialbus;serialport;httpserver;mqtt</QtModules>
+    <QtModules>core;remoteobjects;serialbus;serialport;httpserver;mqtt</QtModules>
     <QtBuildConfig>debug</QtBuildConfig>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
@@ -99,7 +99,11 @@
     <QtMoc Include="output.h" />
     <QtMoc Include="inverterrepository.h" />
     <QtMoc Include="serialmanager.h" />
+    <QtMoc Include="service.h" />
+    <QtMoc Include="inverterrepositoryserver.h" />
     <ClInclude Include="settings.h" />
+    <QtMoc Include="udpdiscoveryserver.h" />
+    <QtMoc Include="udpdiscoveryclient.h" />
     <ClInclude Include="utils.h" />
     <QtMoc Include="inverter.h" />
     <QtMoc Include="httpserver.h" />
@@ -107,13 +111,22 @@
     <QtMoc Include="modbusinverter.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="inverterrepositoryserver.cpp" />
     <ClCompile Include="modbusinverter.cpp" />
     <ClCompile Include="dummy.cpp" />
     <ClCompile Include="httpserver.cpp" />
     <ClCompile Include="inverter.cpp" />
     <ClCompile Include="inverterrepository.cpp" />
     <ClCompile Include="mqttclient.cpp" />
+    <ClCompile Include="udpdiscoveryclient.cpp" />
+    <ClCompile Include="udpdiscoveryserver.cpp" />
     <ClCompile Include="utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtRepc Include="InverterRepositoryRemote.rep">
+      <OutputFileType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">merged</OutputFileType>
+      <OutputFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">rep_%(Filename)_%&lt;OutputFileType&gt;.h</OutputFile>
+    </QtRepc>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">

@@ -2,5 +2,6 @@
 <RCC version="1.0">
     <qresource prefix="/">
         <file>serialinfo.qml</file>
+		<file>icons/refresh.svg</file>
     </qresource>
 </RCC>

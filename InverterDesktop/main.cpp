@@ -12,6 +12,7 @@
 
 #include <inverterrepository.h>
 #include <serialmanager.h>
+#include <udpdiscoveryserver.h>
 
 // Global file pointer and mutex for thread safety
 QFile* logFile = nullptr;
@@ -165,13 +166,20 @@ int main(int argc, char *argv[]){
     QGuiApplication app(argc, argv);
     app.setWindowIcon(QIcon(":/InverterDesktop/logo.png"));
 
-    setupLogFile("inverterdesktop.log");
+	const QString logFilePath = QApplication::applicationDirPath() + "/inverterdesktop.log";
 
-	qDebug() << "Starting Inverter Desktop Application" << QDir::currentPath();
+    setupLogFile(logFilePath);
+
+    qDebug() << "\n"
+             << "**********************************************************************" << "\n"
+		     << "* Starting Inverter Desktop Application                              *" << "\n"
+             << "**********************************************************************" << "\n";
 
     qDebug() << "Input Method:" << QGuiApplication::inputMethod();
 
-    const QString rpath = (QFile::exists("inverters")) ? "inverters" : QDir::currentPath() + "/../deye-data-collector/inverters";
+	qDebug() << "Application Directory:" << QApplication::applicationDirPath();
+
+    const QString rpath = QApplication::applicationDirPath() + "/inverters";
     
     //force virtual keyboard
     //QObject::connect(&app, &QGuiApplication::focusObjectChanged, []() {
@@ -191,9 +199,13 @@ int main(int argc, char *argv[]){
 		return -1;
 	}
     QJsonObject state;
-	if (loadState("state.json", state) == true) {
+	if (loadState(QApplication::applicationDirPath()+"/state.json", state) == true) {
+		qDebug() << "Loaded state";
 		repo->restoreState(state);
-	}
+    } else {
+		qDebug() << "No state file found, starting with empty state";
+    }
+
 	// Set the InverterRepository instance
 	// This is a singleton pattern, so we set the instance globally
 	// and also register it with QML for use in QML files
@@ -205,15 +217,10 @@ int main(int argc, char *argv[]){
 
     QQmlApplicationEngine engine;
 
-    if (QFile::exists("InverterHMI")) {
-        engine.addImportPath("InverterHMI/InverterHMIContent");
-        engine.addImportPath("InverterHMI/InverterHMI");
-        engine.addImportPath("InverterHMI");
-    } else {
-        engine.addImportPath(QDir::currentPath() + "/../InverterHMI/InverterHMIContent");
-        engine.addImportPath(QDir::currentPath() + "/../InverterHMI/InverterHMI");
-        engine.addImportPath(QDir::currentPath() + "/../InverterHMI");
-    }
+
+    engine.addImportPath(QApplication::applicationDirPath() + "/InverterHMI/InverterHMIContent");
+    engine.addImportPath(QApplication::applicationDirPath() + "/InverterHMI/InverterHMI");
+    engine.addImportPath(QApplication::applicationDirPath() + "/InverterHMI");
 
     qDebug() << "QML Import Paths:";
     for (const QString& path : engine.importPathList()) {
@@ -241,6 +248,10 @@ int main(int argc, char *argv[]){
         return -3;
     }
         
+
+    auto discovery = new UdpDiscoveryServer(nullptr, 9001, 45454, "Voltron", "1.0.0", 5000);
+    discovery->start();
+
     auto ret = app.exec();
 
     state = repo->state();
