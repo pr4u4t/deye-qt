@@ -187,8 +187,8 @@ int main(int argc, char* argv[]) {
         qDebug() << "No state file found, starting with empty state";
     }
 
-    //auto discovery = new UdpDiscoveryServer(nullptr, 9001, 45454, "Voltron", "1.0.0", 5000);
-    //discovery->start();
+    auto discovery = new UdpDiscoveryServer(nullptr, 9001, 45454, "Voltron", "1.0.0", 5000);
+    discovery->start();
 
     // Create server wrapper
     InverterRepositoryServer server(repo);

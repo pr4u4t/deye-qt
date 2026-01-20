@@ -260,7 +260,7 @@ int main(int argc, char *argv[]){
             qDebug() << "Inverter created:" << name;
     });
 
-    if (client.connectToHost(QUrl("tcp://127.0.0.1:55555")) == false) {
+    if (client.connectToHost(QUrl("tcp://192.168.39.125:55555")) == false) {
         qDebug() << "Failed to connect to server";
 		return -1;
     }

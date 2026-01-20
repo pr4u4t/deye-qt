@@ -39,6 +39,7 @@
     <QtInstall>6.8.2_msvc2022_64</QtInstall>
     <QtModules>core;remoteobjects;serialbus;serialport;httpserver;mqtt</QtModules>
     <QtBuildConfig>debug</QtBuildConfig>
+    <QtDeploy>true</QtDeploy>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
     <QtInstall>6.8.2_msvc2022_64</QtInstall>

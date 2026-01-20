@@ -166,12 +166,14 @@ Window {
                             text: "Location:"
                             font.bold: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
                         Label {
                             text: modelData.systemLocation || "N/A"
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             font.pixelSize: 12
+                            color: "#000"
                         }
 
                         // Description
@@ -179,12 +181,14 @@ Window {
                             text: "Description:"
                             font.bold: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
                         Label {
                             text: modelData.description || "N/A"
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             font.pixelSize: 12
+                            color: "#000"
                         }
 
                         // Manufacturer
@@ -192,12 +196,14 @@ Window {
                             text: "Manufacturer:"
                             font.bold: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
                         Label {
                             text: modelData.manufacturer || "N/A"
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             font.pixelSize: 12
+                            color: "#000"
                         }
 
                         // Serial Number
@@ -205,12 +211,14 @@ Window {
                             text: "Serial Number:"
                             font.bold: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
                         Label {
                             text: modelData.serialNumber || "N/A"
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             font.pixelSize: 12
+                            color: "#000"
                         }
 
                         // Vendor ID
@@ -218,11 +226,13 @@ Window {
                             text: "Vendor ID:"
                             font.bold: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
                         Label {
                             text: modelData.vendorIdentifier ? "0x" + modelData.vendorIdentifier.toString(16).toUpperCase() : "N/A"
                             Layout.fillWidth: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
 
                         // Product ID
@@ -230,11 +240,13 @@ Window {
                             text: "Product ID:"
                             font.bold: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
                         Label {
                             text: modelData.productIdentifier ? "0x" + modelData.productIdentifier.toString(16).toUpperCase() : "N/A"
                             Layout.fillWidth: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
 
                         // Status
@@ -242,6 +254,7 @@ Window {
                             text: "Status:"
                             font.bold: true
                             font.pixelSize: 12
+                            color: "#000"
                         }
                         Label {
                             text: modelData.isBusy ? "Busy" : "Available"

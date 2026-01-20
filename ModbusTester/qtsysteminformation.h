@@ -19,6 +19,7 @@
 #include <QScreen>
 #include <QStandardPaths>
 #include <QProcess>
+#include <QFile>
 
 class QtSystemInfoDialog : public QDialog {
 

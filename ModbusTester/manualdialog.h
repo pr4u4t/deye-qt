@@ -17,8 +17,8 @@
 #include <QFont>
 #include <QFontDatabase>
 #include <QTextDocument>
-#include <QRegExp>
 #include <QRegularExpression>
+#include <QRegExp>
 #include <QLineEdit>
 #include <QTimer>
 #include <QPrinter>
